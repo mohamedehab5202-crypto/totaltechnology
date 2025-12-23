@@ -1,0 +1,134 @@
+/* css/reports.css */
+
+/* 1. شبكة كروت الملخص (الجديدة) */
+.rep-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.rep-stat-card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    border: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.rep-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+}
+
+.r-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6em;
+    flex-shrink: 0;
+}
+
+/* ألوان الكروت */
+.r-icon.blue { background: linear-gradient(135deg, #e0f2fe, #bae6fd); color: #0284c7; }
+.r-icon.green { background: linear-gradient(135deg, #dcfce7, #86efac); color: #166534; }
+.r-icon.orange { background: linear-gradient(135deg, #ffedd5, #fdba74); color: #ea580c; }
+.r-icon.purple { background: linear-gradient(135deg, #f3e8ff, #d8b4fe); color: #9333ea; }
+
+.r-info {
+    flex: 1;
+}
+
+.r-label {
+    display: block;
+    font-size: 0.85em;
+    color: #64748b;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.r-val {
+    display: block;
+    font-size: 1.4em;
+    font-weight: 800;
+    color: #1e293b;
+    line-height: 1.1;
+}
+
+.r-sub {
+    font-size: 0.75em;
+    color: #94a3b8;
+    margin-top: 3px;
+}
+
+/* 2. شريط الأدوات */
+.reports-toolbar {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    background: white;
+    color: #1e293b;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.rep-tab {
+    padding: 10px 20px;
+    border: none;
+    background: #f1f5f9;
+    color: #64748b;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.rep-tab.active {
+    background: var(--primary);
+    color: white;
+}
+
+/* 3. الجداول والكروت */
+.rep-card {
+    background: white;
+    color: #1e293b;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.rep-card td, 
+.rep-card th {
+    color: #1e293b;
+    border-color: #e2e8f0;
+}
+
+/* 4. عناصر إضافية */
+.map-modal-content {
+    height: 400px;
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.status-in { color: #166534; background: #dcfce7; padding: 3px 8px; border-radius: 5px; font-size: 0.85em; }
+.status-out { color: #991b1b; background: #fee2e2; padding: 3px 8px; border-radius: 5px; font-size: 0.85em; }
+
+.expense-total-badge {
+    background: #1e293b;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-family: monospace;
+    font-size: 1.1em;
+}

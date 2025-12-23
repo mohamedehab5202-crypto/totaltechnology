@@ -1,0 +1,28 @@
+﻿/* css/operations/maintenance.css */
+
+/* --- MAINTENANCE --- */
+.maint-container { max-width: 800px; margin: auto; }
+.client-summary-card {
+    background: var(--surface-hover); border: 1px solid var(--border);
+    border-radius: 12px; padding: 15px; display: none; margin-bottom: 20px;
+    animation: fadeIn 0.4s ease;
+}
+.client-summary-content { display: flex; align-items: center; gap: 15px; }
+.cs-avatar {
+    width: 50px; height: 50px; border-radius: 50%; background: var(--accent); color: white;
+    display: flex; align-items: center; justify-content: center; font-size: 1.5em; font-weight: bold;
+}
+.device-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px; }
+.priority-box { display: flex; gap: 10px; margin-bottom: 20px; }
+.p-radio { display: none; }
+.p-label {
+    flex: 1; text-align: center; padding: 10px; border: 1px solid var(--border);
+    border-radius: 8px; cursor: pointer; transition: 0.2s; font-weight: bold; font-size: 0.9em;
+}
+.p-radio:checked + .p-label { color: white; border-color: transparent; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+
+#p_normal + .p-label:hover { background: rgba(59, 130, 246, 0.1); }
+#p_urgent + .p-label:hover { background: rgba(239, 68, 68, 0.1); }
+
+#p_normal:checked + .p-label { background: var(--success); }
+#p_urgent:checked + .p-label { background: var(--danger); }

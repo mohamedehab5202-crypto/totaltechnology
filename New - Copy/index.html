@@ -1,0 +1,1013 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام الإدارة المتكامل | Pro System</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/employee-portal.css"> 
+    <link rel="stylesheet" href="css/reports.css">
+
+</head>
+<body>
+
+<div id="clientPortal" style="display:none; background: #f0f2f5; min-height: 100vh; font-family: 'Tajawal', sans-serif;">
+    <div class="cp-container" style="max-width: 500px; margin: 0 auto; padding: 20px;">
+        <div style="text-align: center; margin-bottom: 30px; margin-top: 40px;">
+            <img src="https://www.totaltechnologyeg.com/assets/front/assets/images/logo-dark.png" style="width: 150px; margin-bottom: 15px;">
+            <h2 style="color: #1e293b; margin: 0;">مركز الصيانة</h2>
+            <p style="color: #64748b;">أهلاً بك في نظام الخدمة الذاتية</p>
+        </div>
+
+        <div id="cpStep1" class="cp-card">
+            <h3>📱 تسجيل الدخول برقم الهاتف</h3>
+            <p style="font-size: 0.9em; color: #666; margin-bottom: 20px;">من فضلك أدخل رقم هاتفك للبدء</p>
+            <input type="tel" id="cpPhone" placeholder="01xxxxxxxxx" class="cp-input" style="font-size: 1.2em; text-align: center; letter-spacing: 2px;" autocomplete="off">
+            <div class="promo-banner" style="background: linear-gradient(45deg, #f59e0b, #d97706); color: white; padding: 10px; border-radius: 8px; margin-bottom: 20px; text-align: center; font-size: 0.9em; animation: pulse 2s infinite;">
+                🔥 <b>عرض خاص:</b> جدد نظام الكاميرات القديم بخصم 20% هذا الشهر!
+            </div>
+            <button onclick="checkClientPhone()" class="cp-btn">متابعة ➡️</button>
+        </div>
+
+        <div id="cpStep2" class="cp-card" style="display:none;">
+            <h3>👋 عميل جديد</h3>
+            <p style="color: green; font-size: 0.9em; margin-bottom: 20px;">أهلاً بك! نتشرف بتسجيل بياناتك لأول مرة.</p>
+            <div class="cp-form-group"><label>الاسم بالكامل <span style="color:red">*</span></label><input id="cpName" class="cp-input" placeholder="اسمك الثلاثي"></div>
+            <div class="cp-form-group"><label>رقم الهاتف <span style="color:red">*</span></label><input type="tel" id="cpRegisterPhone" class="cp-input" placeholder="01xxxxxxxxx" autocomplete="off"></div>
+            <div class="cp-form-group">
+                <label>الموقع الجغرافي (GPS)</label>
+                <div style="display: flex; gap: 10px;">
+                    <input id="cpLocation" class="cp-input" placeholder="اضغط الزر لتحديد موقعك" readonly style="margin-bottom: 20px;">
+                    <button onclick="getPortalLocation(this)" class="cp-btn" style="width: auto; padding: 0 20px; margin-bottom: 20px; background: #d97706;" title="تحديد موقعي">📍</button>
+                </div>
+            </div>
+            <div class="cp-form-group"><label>العنوان (كتابة)</label><input id="cpAddr" class="cp-input" placeholder="المنطقة - الشارع"></div>
+            <button onclick="registerClientAndNext()" class="cp-btn">حفظ ومتابعة ✅</button>
+        </div>
+
+        <div id="cpStep3" class="cp-card" style="display:none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <h3>🛠️ تسجيل طلب صيانة</h3>
+                <span id="cpClientNameDisplay" style="font-size: 0.8em; background: #e0f2fe; color: #0284c7; padding: 5px 10px; border-radius: 15px;"></span>
+            </div>
+            <div class="cp-form-group">
+                <label>الجهاز العطلان</label>
+                <select id="cpDeviceSelect" class="cp-input" onchange="checkCustomDevice(this)">
+                    <option value="">-- اختر من أجهزتك --</option>
+                    <option value="other">جهاز آخر (غير مسجل)</option>
+                </select>
+                <input id="cpDeviceType" class="cp-input" placeholder="اكتب نوع الجهاز..." style="display:none; margin-top:10px;">
+            </div>
+            <div class="cp-form-group"><label>وصف العطل</label><textarea id="cpDesc" class="cp-input" style="height: 100px;" placeholder="اشرح المشكلة اللي بتواجهها..."></textarea></div>
+            <button onclick="submitClientRequest()" class="cp-btn btn-submit">🚀 إرسال الطلب</button>
+        </div>
+        
+        <div id="cpMyRequests" class="cp-card" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                <h3>📂 طلباتي السابقة</h3>
+                <button onclick="showRequestForm()" style="background:none; border:none; color:#3b82f6; font-weight:bold;">+ طلب جديد</button>
+            </div>
+            <div id="clientRequestsList" style="max-height: 400px; overflow-y: auto;">
+                <p style="text-align:center; color:#999;">جاري تحميل الطلبات...</p>
+            </div>
+        </div>
+
+        <div id="cpStep4" class="cp-card" style="display:none; text-align: center; padding: 40px 20px;">
+            <div style="font-size: 4em; margin-bottom: 20px;">✅</div>
+            <h2 style="color: #10b981;">تم استلام طلبك بنجاح!</h2>
+            <p style="color: #64748b; margin-bottom: 30px;">شكراً لتعاونكم معنا، سيتم التواصل معكم قريباً.</p>
+            <div style="margin-bottom: 25px; padding: 15px; background: #ecfdf5; border-radius: 10px; border: 1px dashed #10b981;">
+                <p style="margin: 0 0 10px 0; font-size: 0.9em; color: #047857;">عندك صور أو فيديو للمشكلة؟</p>
+                <button onclick="sendMediaToWhatsapp()" class="cp-btn" style="background: #25D366; display: flex; align-items: center; justify-content: center; gap: 10px;">إرسال ميديا (واتساب) 📱</button>
+            </div>
+            <p style="font-size: 0.8em; color: #94a3b8;">سيتم إعادة تحميل الصفحة خلال 10 ثواني...</p>
+            <button onclick="location.reload()" class="cp-btn" style="background: #64748b;">عودة للرئيسية 🏠</button>
+        </div>
+    </div>
+</div>
+
+<div id="employeePortalPage" class="portal-wrapper" style="display:none;">
+    <div class="ep-header" style="z-index: 9999; position: relative;">
+        <div class="ep-brand">
+            <div class="ep-logo-circle">👨‍💼</div>
+            <div class="ep-titles">
+                <h3>بوابة الموظفين</h3>
+                <p>مرحباً، نتمنى لك يوماً مثمراً</p>
+            </div>
+        </div>
+        <div class="ep-controls">
+            <button onclick="toggleTheme()" class="ep-btn-icon" title="تغيير الوضع">
+                🌓
+            </button>
+            <button onclick="openLogoutModal()" class="ep-btn-logout">
+                خروج 🚪
+            </button>
+        </div>
+    </div>
+
+    <div class="ep-container">
+        <div class="ep-card attendance-card">
+            <div class="card-title">
+                <span>📍</span> تسجيل الدوام
+            </div>
+            <div class="att-grid">
+                <button id="btnAttIn" class="att-btn att-in ripple" onclick="recordAttendance('in')">
+                    <div class="icon">☀️</div>
+                    <div class="text">
+                        <h3>حضور</h3>
+                        <span>بدء الشيفت</span>
+                    </div>
+                </button>
+                <button id="btnAttOut" class="att-btn att-out ripple" onclick="recordAttendance('out')">
+                    <div class="icon">🌙</div>
+                    <div class="text">
+                        <h3>انصراف</h3>
+                        <span>نهاية الشيفت</span>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <div class="ep-card expenses-card">
+            <div class="card-header-row">
+                <div class="card-title"><span>💸</span> عهدة ومصروفات</div>
+                <input type="date" id="epDate" class="ep-date-input">
+            </div>
+
+            <div class="form-section">
+                <label style="display:block; margin-bottom:5px; font-size:0.9em; color:var(--ep-text-muted);">العميل (اختياري)</label>
+                <div class="select-wrapper">
+                    <select id="epClientSelect" class="ep-input">
+                        <option value="">-- اختر العميل --</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="exp-tabs-modern">
+                <button class="exp-tab active transport" onclick="switchExpTab('transport')">🚌 انتقالات</button>
+                <button class="exp-tab purchase" onclick="switchExpTab('purchase')">🛒 مشتريات</button>
+            </div>
+
+            <div id="expRowsContainer" class="exp-rows-area">
+                <div class="empty-state">لم يتم إضافة بنود</div>
+            </div>
+
+            <button class="btn-add-row-modern" onclick="addExpenseRow()">
+                <span>+</span> إضافة بند جديد
+            </button>
+
+            <div class="ep-footer-action">
+                <div class="total-display">
+                    <span>الإجمالي</span>
+                    <div><span id="epTotalDisplay">0.00</span> <span class="currency">ج.م</span></div>
+                </div>
+                <button onclick="saveExpenseSheet()" class="btn-save-sheet">
+                    💾 حفظ التقرير
+                </button>
+            </div>
+        </div>
+
+        <div class="ep-card quick-actions-card">
+            <div class="card-title"><span>⚡</span> وصول سريع</div>
+            <div class="quick-grid">
+                <button onclick="openMainPageFromPortal('addClient')" class="quick-btn">
+                    <span class="bg-icon blue">👤</span>
+                    <span>عميل جديد</span>
+                </button>
+                
+                <button onclick="openMainPageFromPortal('maintenance')" class="quick-btn">
+                    <span class="bg-icon orange">🛠️</span>
+                    <span>طلب صيانة</span>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="epLogoutModal" class="ep-modal-overlay" style="display:none;">
+        <div class="ep-modal-box">
+            <div style="font-size: 3rem; margin-bottom: 15px; animation: bounce 2s infinite;">🤔</div>
+            <h3 style="margin: 0 0 10px 0; color: var(--ep-text);">عايز تروح فين؟</h3>
+            <p style="margin: 0 0 20px 0; color: var(--ep-text-muted);">اختار الإجراء اللي تحبه</p>
+            
+            <div class="ep-modal-actions">
+                <button onclick="exitPortalToDashboard()" class="ep-modal-btn dash">
+                    <span>🏠</span> الصفحة الرئيسية
+                </button>
+                <button onclick="logout()" class="ep-modal-btn logout">
+                    <span>🚪</span> تسجيل خروج
+                </button>
+            </div>
+            <button onclick="closeLogoutModal()" class="ep-modal-close-link">إلغاء ورجوع للبوابة</button>
+        </div>
+    </div>
+
+</div>
+<div class="chat-widget">
+    <button class="chat-toggle-btn" onclick="toggleChat()">💬<div class="unread-badge" id="globalUnreadCount" style="display: none">0</div></button>
+    <div class="chat-container" id="chatContainer">
+        <div class="chat-header"><h3>💬 الرسائل</h3><button class="chat-close-btn" onclick="toggleChat()">✕</button></div>
+        <div class="employees-list" id="employeesList"></div>
+    </div>
+</div>
+
+<div class="chat-window" id="chatWindow">
+    <div class="chat-window-header" onclick="restoreChat(this)">
+        <div class="chat-left"><div class="chat-partner-avatar" id="partnerAvatar">?</div><div class="chat-partner-info"><div class="chat-partner-name" id="partnerName">...</div><div class="chat-partner-status" id="partnerStatus">...</div></div></div>
+        <div class="chat-actions"><button onclick="minimizeChat()" title="تصغير">➖</button><button onclick="closeChatWindow()" title="إغلاق">✕</button></div>
+    </div>
+    <div class="chat-input-area"><textarea class="chat-input" id="chatInput" placeholder="اكتب رسالتك هنا..." onkeydown="if(event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); sendMessage(); }"></textarea><button class="send-btn" onclick="sendMessage()">➤</button></div>
+</div>
+
+<div class="chat-notification" id="chatNotification">
+    <button class="notification-close" onclick="closeNotification()">✕</button>
+    <div class="notification-header"><div class="notification-avatar" id="notificationAvatar">?</div><div class="notification-name" id="notificationName">...</div></div>
+    <div class="notification-content" id="notificationMessage">...</div>
+</div>
+
+<div id="loginScreen" class="login-wrap">
+    <div class="login-box">
+        <img src="https://www.totaltechnologyeg.com/assets/front/assets/images/logo-dark.png" style="max-width: 180px; margin-bottom: 25px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));" alt="Logo">
+        
+        <h2>تسجيل الدخول</h2>
+        <p>نظام الإدارة المتكامل | Pro System</p>
+        
+        <div class="floating-label-group">
+            <select id="loginEmail" class="floating-input" style="padding-top: 15px;">
+                <option value="" disabled selected>جاري تحميل الحسابات...</option>
+            </select>
+            <label class="floating-label" style="top: -10px; font-size: 0.85em; color: #3b82f6; background: #1e293b; padding: 0 8px; right: 12px;">اختر الحساب</label>
+        </div>
+
+        <div class="floating-label-group">
+            <input type="password" id="loginPass" class="floating-input" placeholder=" " onkeyup="if(event.key=='Enter') login()">
+            <label class="floating-label">كلمة المرور</label>
+            <button class="login-toggle-eye" onclick="togglePass()">👁️</button>
+        </div>
+        
+        <button class="btn-login-pro" onclick="login()"><span>تسجيل الدخول (Admin/Dash)</span></button>
+
+        <button id="btnEmpLogin" onclick="loginAsEmployee()" style="width: 100%; margin-top: 10px; padding: 12px; background: transparent; border: 2px solid #3b82f6; color: #3b82f6; border-radius: 12px; font-weight: bold; cursor: pointer; transition: 0.3s;" onmouseover="this.style.background='#3b82f6'; this.style.color='white'" onmouseout="this.style.background='transparent'; this.style.color='#3b82f6'">
+            👨‍💼 تسجيل دخول بوابة الموظفين
+        </button>
+        
+        <div style="margin-top: 25px; display: flex; justify-content: space-between; font-size: 0.9em;">
+            <span onclick="resetPass()" style="color:#60a5fa; cursor:pointer; font-weight:500">هل نسيت كلمة المرور؟</span>
+        </div>
+        <div id="loginError" style="color:var(--danger); margin-top:15px; display:none; background:rgba(239, 68, 68, 0.1); padding:10px; border-radius:8px; border:1px solid rgba(239, 68, 68, 0.2);"></div>
+
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #334155; text-align: center;">
+            <p style="color: #94a3b8; font-size: 0.9em; margin-bottom: 15px;">هل أنت عميل وتريد متابعة طلبك؟</p>
+            <a href="?mode=client" style="display: block; width: 100%; padding: 12px; background: transparent; border: 1px solid #10b981; color: #10b981; border-radius: 10px; text-decoration: none; font-weight: bold; transition: 0.3s;" onmouseover="this.style.background='#10b981'; this.style.color='white'" onmouseout="this.style.background='transparent'; this.style.color='#10b981'">
+                🌐 الدخول لبوابة العملاء
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<div id="overlay" class="overlay" onclick="closeSidebar()"></div>
+<div id="modalOverlay" class="overlay" style="z-index: 1050;" onclick="closeModals()"></div>
+
+<div id="datePickerModal" class="modal" style="width: 300px; text-align: center;">
+    <h3 style="margin-top:0">تحديد موعد الزيارة</h3>
+    <p style="opacity:0.7">يرجى اختيار تاريخ الزيارة للعميل</p>
+    <input type="date" id="statusDateInput" style="margin-bottom: 20px;">
+    <input type="hidden" id="statusReqId">
+    <button class="btn-login" onclick="confirmStatusChange()">تأكيد الموعد</button>
+</div>
+
+<div id="modalProfile" class="modal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+        <h3 style="margin:0">👤 تعديل الملف الشخصي</h3>
+        <button onclick="closeModals()" style="background:none; border:none; font-size:20px; color:#ef4444;">✕</button>
+    </div>
+    <div style="text-align:center; margin-bottom:20px;">
+        <img id="previewAvatar" src="" style="width:80px; height:80px; border-radius:50%; background:#eee; object-fit:cover; display:none; margin:auto;">
+        <div id="previewAvatarPlaceholder" style="width:80px; height:80px; border-radius:50%; background:#eee; line-height:80px; font-size:30px; margin:auto; color:#333;">👤</div>
+    </div>
+    <div class="inp-group"><label>رابط الصورة الشخصية (URL)</label><input id="myPhotoURL" placeholder="https://example.com/me.jpg" oninput="updateAvatarPreview()"></div>
+    <div class="inp-group"><label>الاسم الكامل</label><input id="myName" placeholder="اسمك"></div>
+    <div class="inp-group"><label>تاريخ الميلاد</label><input type="date" id="myDOB"></div>
+    <button class="btn-login" onclick="saveMyProfile()">حفظ التغييرات</button>
+</div>
+
+<div id="modalSecurity" class="modal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+        <h3 style="margin:0">🛡️ إعدادات الأمان</h3>
+        <button onclick="closeModals()" style="background:none; border:none; font-size:20px; color:#ef4444;">✕</button>
+    </div>
+    <div class="settings-section">
+        <div class="sec-title" style="font-size:0.95em">تغيير كلمة المرور</div>
+        <div class="inp-group"><input type="password" id="setCurrPass" placeholder="كلمة المرور الحالية"></div>
+        <div class="inp-group"><input type="password" id="setNewPass" placeholder="كلمة المرور الجديدة"></div>
+        <button class="btn btn-primary" style="width:100%" onclick="changeUserPassword()">تحديث الباسورد</button>
+    </div>
+    <div style="border-top:1px solid var(--border); margin:20px 0;"></div>
+    <div class="settings-section" style="border:none">
+        <div class="sec-title" style="font-size:0.95em">تغيير البريد الإلكتروني</div>
+        <div class="inp-group"><input type="password" id="setEmailPass" placeholder="كلمة المرور الحالية"></div>
+        <div class="inp-group"><input type="email" id="setNewEmail" placeholder="الإيميل الجديد"></div>
+        <button class="btn btn-primary" style="width:100%" onclick="changeUserEmail()">تحديث الإيميل</button>
+    </div>
+</div>
+
+<div id="modalSystem" class="modal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+        <h3 style="margin:0">⚙️ إعدادات النظام</h3>
+        <button onclick="closeModals()" style="background:none; border:none; font-size:20px; color:#ef4444;">✕</button>
+    </div>
+    <div class="inp-group"><label>اسم الشركة/المركز</label><input id="confName" placeholder="الاسم في الفاتورة"></div>
+    <div class="inp-group"><label>الشعار (Slogan)</label><input id="confSlogan" placeholder="تحت الاسم"></div>
+    <div class="inp-group"><label>رابط اللوجو</label><input id="confLogo" placeholder="https://..."></div>
+    <button class="btn btn-success" style="width:100%" onclick="saveSystemConfig()">حفظ الإعدادات</button>
+</div>
+
+<div id="modalPermissions" class="modal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+        <h3 style="margin:0">🔐 إدارة صلاحيات الموظفين</h3>
+        <button onclick="closeModals()" style="background:none; border:none; font-size:20px; color:#ef4444;">✕</button>
+    </div>
+    <div class="inp-group">
+        <label>اختر الموظف</label>
+        <select id="permUserSelect" onchange="loadUserPermissions(this.value)" style="width:100%; padding:10px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text);">
+            <option value="">-- اختر موظفاً --</option>
+        </select>
+    </div>
+    <div id="permCheckboxes" style="display:grid; grid-template-columns: 1fr 1fr; gap:15px; margin-bottom:20px; max-height:300px; overflow-y:auto; padding:10px; border:1px solid var(--border); border-radius:8px;"></div>
+    <button class="btn-login-pro" onclick="saveUserPermissions()"><span>💾 حفظ الصلاحيات</span></button>
+</div>
+
+<div id="modalBanned" class="modal" style="max-width: 600px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+        <h3 style="margin:0; color:var(--primary)">🛡️ إدارة المحظورين والمحذوفين</h3>
+        <button onclick="closeModals()" style="background:none; border:none; font-size:20px; color:#ef4444;">✕</button>
+    </div>
+    <div class="act-tab-group" style="margin-bottom:15px">
+        <button class="act-tab active" onclick="switchBanTab('banned', this)">🚫 المحظورين (Banned)</button>
+        <button class="act-tab" onclick="switchBanTab('deleted', this)">🗑️ المحذوفين (Deleted)</button>
+    </div>
+    <div id="tabBanned">
+        <div class="inp-group" style="display:flex; gap:10px; margin-bottom:20px;">
+             <input id="newBanEmail" placeholder="أدخل البريد الإلكتروني لحظره">
+             <button class="btn btn-danger" onclick="addBanEmail()">حظر</button>
+        </div>
+        <div id="bannedList" style="max-height:300px; overflow-y:auto; border:1px solid var(--border); border-radius:8px; padding:10px;"></div>
+    </div>
+    <div id="tabDeleted" style="display:none">
+        <p style="color:var(--text-light); font-size:0.9em; margin-bottom:10px">هذه الحسابات تم حذفها ويمكن استعادتها بكامل بياناتها.</p>
+        <div id="deletedList" style="max-height:300px; overflow-y:auto; border:1px solid var(--border); border-radius:8px; padding:10px;"></div>
+    </div>
+</div>
+
+<div id="loginLogsModal" class="modal" style="max-width: 700px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+        <h3 style="margin:0; color:var(--primary)">🕒 سجلات تسجيل الدخول</h3>
+        <button onclick="closeModals()" style="background:none; border:none; font-size:20px; color:#ef4444;">✕</button>
+    </div>
+    <div id="loginLogsContent" style="max-height: 400px; overflow-y: auto;"></div>
+    <button class="btn btn-ghost" onclick="closeModals()" style="width:100%; margin-top:15px">إغلاق</button>
+</div>
+
+<div id="mapReportModal" class="modal" style="max-width:600px;">
+    <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+        <h3>📍 موقع التسجيل</h3>
+        <button onclick="closeReportMap()" style="border:none; background:none; font-size:1.2em; color:red; cursor:pointer;">✕</button>
+    </div>
+    <div id="reportMapDiv" class="map-modal-content"></div>
+</div>
+
+<div id="editClientModal" class="modal">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h3 style="margin:0; color:var(--primary)">✏️ تعديل بيانات العميل</h3>
+        <button onclick="closeModals()" style="background:none; border:none; font-size:20px; color:#ef4444; cursor:pointer;">✕</button>
+    </div>
+    <input type="hidden" id="editClientId">
+    <div class="form-row">
+        <div class="form-col"><label>اسم العميل</label><div class="input-icon-wrap"><input id="editClientName" placeholder="الاسم"><span class="input-icon">✏️</span></div></div>
+        <div class="form-col"><label>رقم الهاتف</label><div class="input-icon-wrap"><input id="editClientPhone" placeholder="الهاتف"><span class="input-icon">📞</span></div></div>
+    </div>
+    <div class="form-row">
+        <div class="form-col"><label>تصنيف العميل</label><div class="input-icon-wrap"><select id="editClientType"><option value="عادي">👤 عميل عادي</option><option value="VIP">⭐ عميل مميز (VIP)</option><option value="شركة">🏢 شركة</option></select><span class="input-icon">🏷️</span></div></div>
+        <div class="form-col"><label>العنوان</label><div class="input-icon-wrap"><input id="editClientAddr" placeholder="العنوان"><span class="input-icon">🏠</span></div></div>
+    </div>
+    <div class="inp-group"><label>رابط الموقع (Google Maps)</label><div class="input-icon-wrap"><input id="editClientLoc" placeholder="رابط الموقع" style="direction:ltr; text-align:right;"><span class="input-icon">📍</span></div></div>
+    <div class="inp-group"><label>ملاحظات</label><div class="input-icon-wrap"><textarea id="editClientNotes" style="height:80px" placeholder="ملاحظات..."></textarea><span class="input-icon" style="top:15px">📝</span></div></div>
+    
+    <div style="display:flex; gap: 10px; margin-top: 15px;">
+        <button class="btn-login" onclick="saveClientChanges()" style="flex: 1;">💾 حفظ التعديلات</button>
+        <button class="btn btn-danger" onclick="deleteClientFromModal()" style="background: #ef4444; color: white; border: none; border-radius: 10px; padding: 0 20px; cursor: pointer;" title="حذف العميل نهائياً">🗑️ حذف</button>
+    </div>
+</div>
+
+<div id="editUserModal" class="modal">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h3 style="margin:0; color:var(--primary)">✏️ تعديل بيانات الموظف</h3>
+        <button onclick="closeModals()" style="background:none; border:none; font-size:20px; color:#ef4444; cursor:pointer;">✕</button>
+    </div>
+    <input type="hidden" id="editEmpEmailHidden">
+    <div class="form-group" style="margin-bottom:15px"><label>اسم الموظف</label><div class="input-icon-wrap"><input id="editEmpName" placeholder="الاسم"><span class="input-icon">👤</span></div></div>
+    <div class="form-group" style="margin-bottom:25px">
+        <label>تغيير الصلاحية</label>
+        <select id="editEmpRole" style="width:100%; padding:12px; border:1px solid var(--border); border-radius:10px; background:var(--bg); color:var(--text)">
+            <option value="employee">👨‍💼 موظف (صلاحيات محدودة)</option>
+            <option value="admin">👑 مدير (صلاحيات كاملة)</option>
+        </select>
+    </div>
+    <button class="btn-login-pro" onclick="saveEmpChanges()"><span>💾 حفظ التعديلات</span></button>
+</div>
+
+<div id="empWorkModal" class="modal">
+    <h3 style="margin-top:0">سجل حركات الموظف</h3>
+    <div id="empWorkContent"></div>
+    <button class="btn btn-ghost" onclick="closeModals()" style="width:100%; margin-top:15px">إغلاق</button>
+</div>
+
+<div id="addUserModal" class="modal">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h3 style="margin:0; color:var(--primary)">👤 إضافة موظف جديد</h3>
+        <button onclick="closeModals()" style="background:none; border:none; font-size:20px; color:#ef4444; cursor:pointer;">✕</button>
+    </div>
+    <div class="form-group" style="margin-bottom:15px"><label>اسم الموظف</label><div class="input-icon-wrap"><input id="newEmpName" placeholder="الاسم الثلاثي"><span class="input-icon">✏️</span></div></div>
+    <div class="form-group" style="margin-bottom:15px"><label>البريد الإلكتروني</label><div class="input-icon-wrap"><input id="newEmpEmail" type="email" placeholder="email@example.com"><span class="input-icon">📧</span></div></div>
+    <div class="form-row">
+        <div class="form-col"><label>كلمة المرور</label><div class="input-icon-wrap"><input type="password" id="newEmpPass" placeholder="******"><span class="input-icon">🔒</span></div></div>
+        <div class="form-col"><label>تأكيد كلمة المرور</label><div class="input-icon-wrap"><input type="password" id="newEmpPassConfirm" placeholder="******"><span class="input-icon">✅</span></div></div>
+    </div>
+    <div class="form-group" style="margin-bottom:25px">
+        <label>الصلاحية</label>
+        <select id="newEmpRole" style="width:100%; padding:12px; border:1px solid var(--border); border-radius:10px; background:var(--bg); color:var(--text)">
+            <option value="employee">👨‍💼 موظف (صلاحيات محدودة)</option>
+            <option value="admin">👑 مدير (صلاحيات كاملة)</option>
+        </select>
+    </div>
+    <button class="btn-login-pro" onclick="createNewUser()"><span>✨ إنشاء الحساب</span></button>
+</div>
+
+<aside id="sidebar" class="sidebar modern-sidebar">
+    <div class="sidebar-header">
+        <h3 class="sidebar-title">القائمة</h3>
+        <div class="header-controls">
+            <button onclick="nav('settings')" class="ctrl-btn settings-icon" title="الإعدادات">⚙️</button>
+            <button onclick="closeSidebar()" class="ctrl-btn close-btn" title="إغلاق">✕</button>
+        </div>
+    </div>
+    
+    <div class="sidebar-content">
+        
+        <button onclick="nav('dashboard')" id="navBtn_dashboard" class="nav-item single-link active">
+            <span class="icon">📊</span> لوحة القيادة
+        </button>
+
+        <div class="nav-group">
+            <button class="group-header" onclick="toggleGroup(this)">
+                <span class="grp-title">⚡ العمليات</span>
+                <span class="arrow">◀</span>
+            </button>
+            <div class="group-body">
+                <button onclick="nav('addClient')" id="navBtn_addClient" class="nav-item">
+                    <span class="icon">➕</span> إضافة عميل
+                </button>
+                <button onclick="nav('clients')" id="navBtn_clients" class="nav-item">
+                    <span class="icon">👥</span> العملاء
+                </button> 
+                <button onclick="nav('maintenance')" id="navBtn_maintenance" class="nav-item">
+                    <span class="icon">📝</span> تسجيل طلب
+                </button>
+                 <button onclick="nav('requestsLog')" id="navBtn_requestsLog" class="nav-item">
+                    <span class="icon">📋</span> إدارة الصيانات
+                </button>
+            </div>
+        </div>
+        
+        <div class="nav-group admin-only">
+            <button class="group-header" onclick="toggleGroup(this)">
+                <span class="grp-title">💼 الإدارة والتقارير</span>
+                <span class="arrow">◀</span>
+            </button>
+            <div class="group-body">
+                <button onclick="nav('invoice')" id="navBtn_invoice" class="nav-item">
+                    <span class="icon">💳</span> فاتورة جديدة
+                </button>
+                <button onclick="nav('archive')" id="navBtn_archive" class="nav-item">
+                    <span class="icon">📂</span> الأرشيف
+                </button>
+                <button onclick="nav('employees')" id="navBtn_employees" class="nav-item">
+                    <span class="icon">👨‍💼</span> الموظفين
+                </button>
+                <button onclick="nav('reports')" id="navBtn_reports" class="nav-item">
+                    <span class="icon">📊</span> تقارير الموظفين
+                </button>
+            </div>
+        </div>
+
+        <div class="nav-group">
+            <button class="group-header" onclick="toggleGroup(this)">
+                <span class="grp-title">🌐 البوابات الخارجية</span>
+                <span class="arrow">◀</span>
+            </button>
+            <div class="group-body">
+                <button onclick="openPortalFromSidebar()" class="nav-item portal-link emp">
+                    <span class="icon">🚪</span> بوابة الموظفين
+                </button>
+                <button onclick="window.open('?mode=client', '_blank')" class="nav-item portal-link client">
+                    <span class="icon">🏷️</span> بوابة العملاء
+                </button>
+            </div>
+        </div>
+    </div>
+</aside>
+<div id="app" style="display:none">
+    <header class="app-header">
+        <div class="brand">
+            <button onclick="openSidebar()" title="القائمة الجانبية">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+            <span onclick="nav('dashboard')" style="cursor:pointer; display:flex; align-items:center; gap:10px;">
+                <img src="https://www.totaltechnologyeg.com/assets/front/assets/images/logo-dark.png" 
+                     style="height: 40px; width: auto; filter: drop-shadow(0 0 5px rgba(255,255,255,0.2));" alt="Logo">
+                <span>توتال تكنولوجي</span>
+            </span>
+        </div>
+        
+        <div class="header-actions">
+            <div class="notif-wrapper">
+                <button class="notif-btn" onclick="toggleNotifMenu()" title="الإشعارات">
+                    🔔
+                    <span id="notifBadge" class="notif-badge" style="display:none">0</span>
+                </button>
+                <div id="notifDropdown" class="notif-dropdown">
+                    <div class="notif-header">
+                        <span>الإشعارات</span>
+                        <div style="display:flex; gap:10px">
+                            <button onclick="markAllAsRead(true)" style="font-size:0.75em; color:var(--accent); background:none; border:none; cursor:pointer; font-weight:bold">✓ قراءة الكل</button>
+                            <button onclick="clearAllNotifications()" style="font-size:0.75em; color:#ef4444; background:none; border:none; cursor:pointer; font-weight:bold">🗑️ مسح الكل</button>
+                        </div>
+                    </div>
+                    <div id="notifList" class="notif-list">
+                        <div style="padding:20px; text-align:center; color:#999">لا توجد إشعارات جديدة</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-time-box">
+                <span id="currentDateDisplay" style="font-size:0.75em; color:#94a3b8; font-weight:600; letter-spacing:0.5px;"></span>
+                <span id="clockDisplay">00:00:00</span>
+            </div>
+    
+            <div class="header-sep"></div>
+    
+            <div class="header-user-info" onclick="nav('settings')" title="الإعدادات الشخصية">
+                <div style="text-align:right;">
+                    <div id="dashUserName" style="font-weight:800; font-size:0.95em; color:#e2e8f0; line-height:1.2;">...</div>
+                    <div style="display:flex; justify-content:flex-end; margin-top:3px;">
+                        <span id="headerUserRole" class="header-role-badge">...</span>
+                    </div>
+                </div>
+                <div class="welcome-avatar-box">
+                    <img id="dashWelcomeAvatar" src="" class="welcome-user-img" style="display:none; border:2px solid var(--accent);">
+                    <div id="dashWelcomePlaceholder" class="welcome-user-placeholder" style="background:linear-gradient(135deg, #3b82f6, #6366f1); color:white; border:none; box-shadow:0 4px 10px rgba(59,130,246,0.3);">👤</div>
+                </div>
+            </div>
+    
+            <div class="header-sep"></div>
+    
+            <div style="display:flex; align-items:center; gap:15px">
+                <button onclick="toggleTheme()" id="themeBtn" title="تغيير الوضع">🌙</button>
+                <div id="connDot" title="حالة الاتصال" style="background:#10b981;"></div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div id="dashboardPage" class="page active">
+            <div class="stats-grid" style="margin-top:20px;">
+                <div class="stat-card" style="border-right: 5px solid var(--accent)"><div><div class="stat-title">إجمالي العملاء</div><div class="stat-value" id="countClientsTotal">0</div></div><div class="stat-icon" style="color:var(--accent); background:rgba(37, 99, 235, 0.1)">👥</div></div>
+                <div class="stat-card" style="border-right: 5px solid var(--warning)"><div><div class="stat-title">طلبات اليوم</div><div class="stat-value" id="countReqsToday">0</div></div><div class="stat-icon" style="color:var(--warning); background:rgba(245, 158, 11, 0.1)">🛠️</div></div>
+                <div class="stat-card" style="border-right: 5px solid var(--success)"><div><div class="stat-title">تم الإنجاز</div><div class="stat-value" id="countDoneTotal">0</div></div><div class="stat-icon" style="color:var(--success); background:rgba(16, 185, 129, 0.1)">✅</div></div>
+                <div class="stat-card" style="border-right: 5px solid var(--danger)"><div><div class="stat-title">قيد الانتظار</div><div class="stat-value" id="countReqsPending" style="color:var(--danger)">0</div></div><div class="stat-icon" style="color:var(--danger); background:rgba(16, 185, 129, 0.1)">⏳</div></div>
+                <div class="stat-card" style="border-right: 5px solid #8b5cf6"><div><div class="stat-title">عملاء جدد اليوم</div><div class="stat-value" id="countClientsToday">0</div></div><div class="stat-icon" style="color:#8b5cf6; background:rgba(16, 185, 129, 0.1)">🆕</div></div>
+            </div>
+             
+             <div class="chart-card" style="margin-bottom: 25px; border-top: 4px solid var(--accent);">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; flex-wrap: wrap; gap: 10px;">
+                    <h3 style="margin:0; font-size:1.1rem; color:var(--primary)">🌍 خريطة المتابعة الميدانية (Live Map)</h3>
+                    <div style="font-size:0.85em; opacity:0.7">🔴 انتظار | 🟢 جاري العمل</div>
+                </div>
+                <div class="map-container" style="height: 350px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border);">
+                    <div id="dashboardMap" style="width: 100%; height: 100%;"></div>
+                </div>
+            </div>
+
+             <div class="charts-row">
+                <div class="chart-card"><h3 style="margin-top:0; color:var(--text); font-size:1.1rem; border-bottom:1px solid var(--border); padding-bottom:10px;">📊 حالة الطلبات الحالية</h3><div class="chart-container"><canvas id="statusChart"></canvas></div></div>
+                <div class="chart-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <h3 style="margin:0; font-size:1.1rem; color:var(--primary)">📈 النشاط الأخير</h3>
+                    </div>
+                    <div class="act-tab-group">
+                        <button class="act-tab active" onclick="switchActTab('reqs', this)">🛠️ طلبات (10)</button>
+                        <button class="act-tab" onclick="switchActTab('clients', this)">👥 عملاء (10)</button>
+                        <button class="act-tab" onclick="switchActTab('invs', this)">💳 فواتير (10)</button>
+                    </div>
+                    <div id="recentActivityList" style="min-height: 200px;">
+                        <p style="color:#999; text-align:center">جار التحميل...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="requestsLogPage" class="page">
+            <div class="container" style="max-width:1200px">
+                <div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+                    <h2 style="margin:0; color:var(--primary)">📋 مركز إدارة الصيانة</h2>
+                    <button class="btn btn-success" onclick="exportRequestsExcel()">📥 استخراج تقرير</button>
+                </div>
+                <div class="card toolbar" style="padding: 15px;">
+                    <div class="filters">
+                        <button class="filter-btn active" onclick="setReqFilter('all', this)">الكل</button>
+                        <button class="filter-btn" onclick="setReqFilter('new', this)">🔴 قيد الانتظار</button>
+                        <button class="filter-btn" onclick="setReqFilter('scheduled', this)">🟠 موعد محدد</button>
+                        <button class="filter-btn" onclick="setReqFilter('done', this)">🟢 تم الإصلاح</button>
+                        <button class="filter-btn" onclick="setReqFilter('canceled', this)">⚪ ملغي</button>
+                    </div>
+                    <div style="flex:1; min-width: 250px;"><input id="searchReqLog" placeholder="🔍 بحث بالهاتف، العميل، نوع الجهاز، أو السيريال..." onkeyup="renderRequestsLog()" style="width:100%; border-radius:20px;"></div>
+                </div>
+                <div id="requestsLogContainer" class="tickets-grid"></div>
+            </div>
+        </div>
+
+        <div id="maintenancePage" class="page">
+             <div class="card maint-container">
+                <div style="text-align:center; margin-bottom:25px">
+                    <div style="background:#eff6ff; width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:auto; font-size:30px; color:var(--accent); margin-bottom:10px">📝</div>
+                    <h2 style="margin:0; color:var(--primary)">تسجيل تذكرة صيانة</h2>
+                    <p style="color:var(--text-light); margin:5px 0 0 0">أدخل بيانات العميل والجهاز بدقة</p>
+                </div>
+                
+                <div class="form-group" style="margin-bottom:20px">
+                    <label>🔍 بحث واختيار العميل</label>
+                    <div class="input-icon-wrap" style="margin-bottom:10px;">
+                        <input type="text" id="searchMaintInput" onkeyup="filterMaintClients()" placeholder="اكتب اسم العميل أو رقم الموبايل هنا للبحث..." style="border: 2px solid var(--accent);">
+                        <span class="input-icon">🔎</span>
+                    </div>
+                    <select id="maintClientSelect" onchange="fillMaintClientDetails()" style="font-weight:bold; color:var(--primary); padding:15px; border-width:2px; width:100%">
+                        <option value="">-- اختر العميل من القائمة --</option>
+                    </select>
+                </div>
+
+                <div id="maintClientCard" class="client-summary-card">
+                    <div class="client-summary-content">
+                        <div class="cs-avatar" id="mcAvatar">?</div>
+                        <div style="flex:1">
+                            <div style="display:flex; justify-content:space-between; align-items:flex-start"><div style="font-weight:bold; font-size:1.1em; color:var(--primary)" id="mcName">اسم العميل</div><span class="status-badge" style="background:var(--accent); color:white" id="mcType">عادي</span></div>
+                            <div style="color:var(--text); opacity:0.8; font-size:0.95em; margin-top:5px">📞 <span id="mcPhone">01xxxxxxxxx</span></div>
+                            <div style="color:var(--text); opacity:0.7; font-size:0.85em; margin-top:3px">🏠 <span id="mcAddr">العنوان...</span></div>
+                            <div style="margin-top:8px" id="mcLocContainer"></div>
+                        </div>
+                    </div>
+                </div>
+                <label style="margin-bottom:10px">🚨 أولوية الطلب</label>
+                <div class="priority-box"><input type="radio" name="priority" id="p_normal" class="p-radio" value="normal" checked><label for="p_normal" class="p-label">🟢 عادي (Standard)</label><input type="radio" name="priority" id="p_urgent" class="p-radio" value="urgent"><label for="p_urgent" class="p-label">🔴 مستعجل (Urgent)</label></div>
+                <div style="border-top:1px solid var(--border); margin:20px 0;"></div>
+                <h3 style="color:var(--primary); font-size:1.1em; margin-bottom:15px">🛠️ بيانات الجهاز والمشكلة</h3>
+                <div class="device-info-grid">
+                    <div class="input-icon-wrap"><input id="maintDeviceType" placeholder="نوع الجهاز (مثلاً: لابتوب، كاميرا)"><span class="input-icon">💻</span></div>
+                    <div class="input-icon-wrap"><input id="maintDeviceModel" placeholder="الموديل / الماركة"><span class="input-icon">🏷️</span></div>
+                    <div class="input-icon-wrap"><input id="maintDeviceSerial" placeholder="Serial No. (اختياري)"><span class="input-icon">🔢</span></div>
+                </div>
+                <div class="form-group" style="margin-bottom:15px"><label>وصف العطل / المشكلة <span style="color:red">*</span></label><textarea id="maintDesc" style="height:120px" placeholder="اشرح المشكلة بالتفصيل..."></textarea></div>
+                <div class="form-row"><div class="form-col"><label>التكلفة المبدئية (اختياري)</label><div class="input-icon-wrap"><input type="number" id="maintEstCost" placeholder="0.00"><span class="input-icon">💰</span></div></div></div>
+                <button class="btn-login" id="saveMaintBtn" onclick="saveMaintenanceRequest()" style="margin-top:10px">💾 حفظ وفتح تذكرة</button>
+            </div>
+        </div>
+
+        <div id="addClientPage" class="page">
+             <div class="card" style="max-width:800px; margin:auto; border-top:5px solid var(--accent)">
+                <div style="text-align:center; margin-bottom:30px">
+                    <div style="background:#eff6ff; width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:auto; font-size:30px; color:var(--accent); margin-bottom:10px">👤</div>
+                    <h2 style="margin:0; color:var(--primary)">تسجيل عميل جديد</h2>
+                    <p style="color:var(--text-light); margin:5px 0 0 0">أدخل بيانات العميل بدقة لتسهيل التواصل</p>
+                </div>
+                <div class="form-row">
+                    <div class="form-col">
+                        <label>رقم الهاتف <span style="color:red">*</span></label>
+                        <div class="input-icon-wrap"><input type="tel" id="newClientPhone" onkeyup="checkDuplicateClient()" placeholder="01xxxxxxxx"><span class="input-icon">📞</span></div>
+                        <div id="dupClientMsg" style="display:none; color:#ef4444; font-size:0.9em; margin-top:5px; background:#fef2f2; padding:8px; border-radius:5px; border:1px solid #fecaca">⚠️ هذا العميل مسجل مسبقاً!</div>
+                    </div>
+                    <div class="form-col">
+                        <label>اسم العميل <span style="color:red">*</span></label>
+                        <div class="input-icon-wrap"><input type="text" id="newClientName" placeholder="الاسم الثلاثي"><span class="input-icon">✏️</span></div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-col">
+                        <label>تصنيف العميل</label>
+                        <div class="input-icon-wrap"><select id="newClientType"><option value="عادي">👤 عميل عادي (Individual)</option><option value="VIP">⭐ عميل مميز (VIP)</option><option value="شركة">🏢 شركة / مؤسسة</option></select><span class="input-icon">🏷️</span></div>
+                    </div>
+                    <div class="form-col">
+                        <label>العنوان</label>
+                        <div class="input-icon-wrap"><input type="text" id="newClientAddr" placeholder="المنطقة - الشارع - رقم العقار"><span class="input-icon">🏠</span></div>
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom:20px">
+                    <label>الموقع الجغرافي (Google Maps)</label>
+                    <div class="input-icon-wrap"><input type="url" id="newClientLoc" placeholder="اضغط على الزر لتحديد الموقع تلقائياً..." style="padding-left:50px; direction:ltr; text-align:right;"><button class="geo-btn" onclick="getCurrentLocation()" title="تحديد موقعي الحالي">📍</button></div>
+                    <small style="color:var(--text-light); font-size:0.85em; display:block; margin-top:5px">اضغط على 📍 وانت عند العميل عشان تجيب اللوكيشن مظبوط.</small>
+                </div>
+                <div class="form-group" style="margin-bottom:25px">
+                    <label>ملاحظات إضافية (اختياري)</label>
+                    <div class="input-icon-wrap"><textarea id="newClientNotes" style="height:80px" placeholder="أي تفاصيل إضافية عن العميل..."></textarea><span class="input-icon" style="top:15px">📝</span></div>
+                </div>
+                <button class="btn-login" id="saveClientBtn" onclick="saveNewClient()" style="display:flex; justify-content:center; gap:10px; align-items:center;"><span>حفظ بيانات العميل</span><span style="font-size:1.2em">💾</span></button>
+            </div>
+        </div>
+
+        <div id="invoicePage" class="page admin-only">
+             <div class="container" style="max-width:1000px">
+                <div class="invoice-paper">
+                    <div class="inv-header-grid">
+                        <div>
+                            <div class="inv-brand" style="margin-bottom:30px"><h1>فاتورة ضريبية</h1><p>Tax Invoice</p></div>
+                            <label class="inv-label">بيانات العميل (Bill To)</label>
+                            <div class="input-icon-wrap" style="margin-bottom:10px;">
+                                <input type="text" id="searchInvInput" onkeyup="filterInvClients()" placeholder="بحث عن عميل..." style="border: 1px solid var(--accent);">
+                                <span class="input-icon">🔎</span>
+                            </div>
+                            <select id="invClient" onchange="setInvPhone()" style="margin-bottom:10px; font-weight:bold; border:2px solid var(--primary)"><option value="">-- اختر العميل --</option></select>
+                            <div class="input-icon-wrap"><input id="invPhone" readonly placeholder="رقم الهاتف" style="background:var(--bg); border:none; padding-right:35px"><span class="input-icon" style="top:10px; font-size:0.9em">📞</span></div>
+                        </div>
+                        <div>
+                            <div class="inv-meta-box"><div><span class="inv-label">التاريخ (Date)</span><input type="date" value="" style="border:none; background:transparent; font-weight:bold; padding:0;"></div><div><span class="inv-label">رقم الفاتورة (NO.)</span><div style="font-family:monospace; font-weight:bold; color:var(--accent)">AUTO-GEN</div></div></div>
+                            <input type="hidden" id="invEditId">
+                        </div>
+                    </div>
+                    <div style="min-height:300px">
+                        <table class="inv-pro-table"><thead><tr><th width="45%">الصنف / البيان (Description)</th><th width="15%">العدد (Qty)</th><th width="20%">السعر (Price)</th><th width="10%">حذف</th></tr></thead><tbody id="invItems"></tbody></table>
+                        <button class="btn btn-ghost" onclick="addInvItem()" style="width:100%; border:2px dashed var(--border); color:var(--text)">+ إضافة صنف جديد</button>
+                    </div>
+                    <div style="border-top:2px solid var(--border); margin:30px 0;"></div>
+                    <div class="inv-summary-section">
+                        <div class="inv-summary-box">
+                            <div class="inv-row-calc"><span>ضريبة (VAT %)</span><input type="number" id="invTax" onkeyup="calcInv()" placeholder="0"></div>
+                            <div class="inv-row-calc"><span>خصم (Discount)</span><input type="number" id="invDisc" onkeyup="calcInv()" placeholder="0"></div>
+                            <div class="inv-total-final"><span>الإجمالي</span><span id="invTotal">0.00</span></div>
+                        </div>
+                    </div>
+                    <div style="margin-top:40px; display:flex; gap:15px; justify-content:flex-end">
+                        <button class="btn btn-ghost" onclick="resetInv()">إلغاء</button>
+                        <button class="btn btn-primary" onclick="saveInv()" style="padding:12px 30px; font-size:1.1em">💾 حفظ وإنشاء الفاتورة</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="clientsPage" class="page">
+             <div class="container" style="max-width:1200px">
+                <div class="clients-header-stats">
+                    <div class="c-stat-box"><div class="c-stat-icon" style="background:#eff6ff; color:var(--accent)">👥</div><div><div style="font-size:0.8em; opacity:0.7">إجمالي العملاء</div><div style="font-weight:bold; font-size:1.4em" id="statTotalClients">0</div></div></div>
+                    <div class="c-stat-box"><div class="c-stat-icon" style="background:#fffbeb; color:#d97706">⭐</div><div><div style="font-size:0.8em; opacity:0.7">عملاء VIP</div><div style="font-weight:bold; font-size:1.4em" id="statVipClients">0</div></div></div>
+                    <div class="c-stat-box"><div class="c-stat-icon" style="background:#e0e7ff; color:#3730a3">🏢</div><div><div style="font-size:0.8em; opacity:0.7">شركات</div><div style="font-weight:bold; font-size:1.4em" id="statCorpClients">0</div></div></div>
+                </div>
+                <div class="card" style="border:none; background:transparent; box-shadow:none; padding:0;">
+                    <div style="display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap">
+                        <div style="flex:1; position:relative"><input id="searchClient" placeholder="🔍 بحث سريع بالاسم، الرقم، أو العنوان..." onkeyup="renderClients()" style="padding-right:40px; border-radius:12px; border:1px solid var(--border); box-shadow: 0 2px 5px rgba(0,0,0,0.05);"></div>
+                        
+                        <input type="file" id="importClientFile" style="display:none" accept=".xlsx, .xls, .csv" onchange="importClientsExcel(this)">
+                        
+                        <button class="btn" onclick="triggerImportClients()" style="background:#8b5cf6; color:white; border-radius:12px">📥 استيراد</button>
+                        <button class="btn btn-success" onclick="exportExcel()" style="border-radius:12px">📥 تصدير Excel</button>
+                        <button class="btn btn-primary" onclick="nav('addClient')" style="border-radius:12px">➕ عميل جديد</button>
+                    </div>
+                    <div id="clientsList" class="client-grid"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="archivePage" class="page admin-only">
+             <div class="container" style="max-width:1200px">
+                <div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+                    <h2 style="margin:0; color:var(--primary)">📂 أرشيف الفواتير</h2>
+                    <div style="font-size:0.9em; opacity:0.7">سجل المعاملات والتقارير المالية</div>
+                </div>
+                <div class="archive-stats-row">
+                    <div class="a-stat day"><div><div class="a-stat-label">إيراد اليوم</div><div class="a-stat-num" style="color:var(--success)" id="revDay">0.00</div></div><div class="a-stat-icon" style="color:var(--success)">💵</div></div>
+                    <div class="a-stat month"><div><div class="a-stat-label">إيراد الشهر</div><div class="a-stat-num" style="color:var(--accent)" id="revMonth">0.00</div></div><div class="a-stat-icon" style="color:var(--accent)">📅</div></div>
+                    <div class="a-stat year"><div><div class="a-stat-label">إيراد السنة</div><div class="a-stat-num" style="color:var(--warning)" id="revYear">0.00</div></div><div class="a-stat-icon" style="color:var(--warning)">📈</div></div>
+                </div>
+                <div class="card" style="background:transparent; border:none; box-shadow:none; padding:0">
+                    <input id="searchInv" placeholder="🔍 بحث في الأرشيف باسم العميل أو رقم الهاتف..." onkeyup="renderArchive()" style="margin-bottom:20px; padding:15px; border-radius:12px; box-shadow:0 2px 5px rgba(0,0,0,0.05);">
+                    <div id="archiveList"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="reportsPage" class="page admin-only">
+            <div class="container" style="max-width:1200px">
+                <div style="margin-bottom: 20px;">
+                    <h2 style="margin:0; color:var(--primary)">🕵️ تقارير المتابعة</h2>
+                    <p style="color:#64748b">مراجعة الحضور، الانصراف، والمصروفات</p>
+                </div>
+
+                <div class="rep-stats-grid">
+                    <div class="rep-stat-card">
+                        <div class="r-icon blue">👥</div>
+                        <div class="r-info">
+                            <span class="r-label">حضور اليوم</span>
+                            <span class="r-val" id="kpi_att_count">0</span>
+                            <span class="r-sub" id="kpi_att_sub">موظف سجل دخول</span>
+                        </div>
+                    </div>
+                    <div class="rep-stat-card">
+                        <div class="r-icon green">🟢</div>
+                        <div class="r-info">
+                            <span class="r-label">المتواجدون الآن</span>
+                            <span class="r-val" id="kpi_active_count">0</span>
+                            <span class="r-sub">لم يسجلوا خروج</span>
+                        </div>
+                    </div>
+                    <div class="rep-stat-card">
+                        <div class="r-icon orange">💸</div>
+                        <div class="r-info">
+                            <span class="r-label">مصروفات اليوم</span>
+                            <span class="r-val" id="kpi_exp_total">0.00</span>
+                            <span class="r-sub">إجمالي عهدة</span>
+                        </div>
+                    </div>
+                    <div class="rep-stat-card">
+                        <div class="r-icon purple">⏱️</div>
+                        <div class="r-info">
+                            <span class="r-label">آخر نشاط</span>
+                            <span class="r-val" id="kpi_last_time" style="font-size:1.1em">--:--</span>
+                            <span class="r-sub" id="kpi_last_user">لا يوجد</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reports-toolbar" style="align-items: flex-end; gap: 10px;">
+                    
+                    <div style="display:flex; flex-direction:column; gap:5px;">
+                        <label style="font-size:0.8em; color:#64748b; font-weight:bold">تاريخ التقرير:</label>
+                        <input type="date" id="repDateFilter" onchange="loadAttendanceReport()" style="padding:10px; border:1px solid #cbd5e1; border-radius:8px; height: 42px;">
+                    </div>
+
+                    <div id="attOnlyFilters" style="display:flex; gap:10px; flex:1; align-items:flex-end;">
+                        <div style="display:flex; flex-direction:column; gap:5px; flex:1;">
+                            <label style="font-size:0.8em; color:#64748b; font-weight:bold">فلتر مخصص:</label>
+                            <div style="display:flex; gap:5px;">
+                                <select id="repEmpSelect" style="padding:0 10px; border:1px solid #cbd5e1; border-radius:8px; flex:1; height: 42px;">
+                                    <option value="">-- اختر موظف --</option>
+                                </select>
+                                <button class="btn btn-primary" onclick="loadMonthlyReport()" style="white-space:nowrap; height: 42px;">📅 عرض الشهر</button>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; flex-direction:column; gap:5px;">
+                            <label style="visibility:hidden; font-size:0.8em;">reset</label>
+                            <button class="btn" onclick="resetToDailyReport()" style="background:#334155; color:white; height: 42px; padding: 0 20px;">
+                                👥 عرض يومي للكل
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style="border-right:2px solid #e2e8f0; height:40px; margin:0 5px;"></div>
+
+                    <div style="display:flex; gap:5px; align-items: flex-end;">
+                        <button id="btnRepAtt" class="rep-tab active" onclick="switchReportTab('Att')" style="height: 42px; display:flex; align-items:center; gap:5px;">
+                            <span>📍</span> الحضور
+                        </button>
+                        <button id="btnRepExp" class="rep-tab" onclick="switchReportTab('Exp')" style="height: 42px; display:flex; align-items:center; gap:5px;">
+                            <span>💸</span> المصروفات
+                        </button>
+                    </div>
+                </div>
+
+                <div id="repViewAttendance" class="rep-card">
+                    <h3 id="repTitle" style="margin-top:0; color:#1e293b; border-bottom:1px solid #eee; padding-bottom:10px;">تقرير اليوم</h3>
+                    <div style="overflow-x:auto;">
+                        <table class="inv-pro-table">
+                            <thead>
+                                <tr>
+                                    <th>التاريخ / الاسم</th>
+                                    <th>وقت الحضور</th>
+                                    <th>موقع الحضور</th>
+                                    <th>وقت الانصراف</th>
+                                    <th>موقع الانصراف</th>
+                                    <th>ملاحظة الانصراف</th>
+                                </tr>
+                            </thead>
+                            <tbody id="repAttList"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="repViewExpenses" class="rep-card" style="display:none;">
+                    <div style="text-align:left; margin-bottom:10px;">
+                        الإجمالي: <span id="repTotalExp" class="expense-total-badge">0.00</span>
+                    </div>
+                    <table class="inv-pro-table">
+                        <thead>
+                            <tr>
+                                <th>الموظف</th>
+                                <th>النوع</th>
+                                <th>عميل</th>
+                                <th>التفاصيل</th>
+                                <th>التكلفة</th>
+                                <th>إجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody id="repExpList"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div id="employeesPage" class="page admin-only">
+            <div class="card" style="background:transparent; border:none; padding:0; box-shadow:none">
+                <div style="display:flex; justify-content:space-between; margin-bottom:20px; align-items:center">
+                    <h2 style="margin:0">👨‍💼 فريق العمل</h2>
+                    <button class="btn btn-success" onclick="openAddUser()">+ إضافة موظف جديد</button>
+                </div>
+                <div id="empList"></div>
+            </div>
+        </div>
+
+        <div id="settingsPage" class="page">
+             <div class="container" style="max-width:800px">
+                <div class="settings-header">
+                    <div class="sh-content">
+                        <div class="sh-top">
+                            <div class="sh-avatar-wrapper">
+                                <img id="headerAvatar" src="" class="user-avatar-settings" style="display:none">
+                                <div id="headerAvatarPlaceholder" class="user-avatar-settings">👤</div>
+                            </div>
+                            <div class="sh-main-info">
+                                <div class="sh-name-row">
+                                    <h3 id="settingUserName">Loading...</h3>
+                                    <span id="settingUserRole" class="header-role-badge">...</span>
+                                </div>
+                                <div class="sh-email" id="settingUserEmail">...</div>
+                            </div>
+                        </div>
+                        <div class="sh-details-grid">
+                            <div class="sh-det-item">
+                                <span>🆔 المعرف:</span> <span id="settingUserId" style="font-family:monospace">...</span>
+                            </div>
+                            <div class="sh-det-item">
+                                <span>📅 تاريخ الميلاد:</span> <span id="settingUserDob">...</span>
+                            </div>
+                            <div class="sh-det-item">
+                                <span>🕒 تاريخ الانضمام:</span> <span id="settingUserJoined">...</span>
+                            </div>
+                            <div class="sh-det-item">
+                                <span>📱 آخر دخول:</span> <span id="settingUserLastLogin">...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="setting-card" onclick="openSettingModal('profile')"><span class="icon">👤</span><h3>الملف الشخصي</h3><p>تعديل الصورة، الاسم، وتاريخ الميلاد</p></div>
+                    <div class="setting-card" onclick="openSettingModal('security')"><span class="icon">🛡️</span><h3>الأمان والحساب</h3><p>تغيير كلمة المرور والبريد الإلكتروني</p></div>
+                    <div class="setting-card admin-only" onclick="openSettingModal('system')"><span class="icon">⚙️</span><h3>إعدادات النظام</h3><p>تخصيص الفواتير وبيانات الشركة</p></div>
+                    <div class="setting-card admin-only" onclick="openPermissionsModal()"><span class="icon">🔐</span><h3>إدارة الصلاحيات</h3><p>تحديد ما يراه الموظفون</p></div>
+                    <div class="setting-card admin-only" onclick="openBannedModal()"><span class="icon" style="color:var(--danger)">🚫</span><h3 style="color:var(--danger)">المحظورين والمحذوفين</h3><p>إدارة الحظر واستعادة الحسابات</p></div>
+                    
+                    <div class="setting-card btn-logout-card" onclick="logout()"><span class="icon">🚪</span><h3 style="color:var(--danger)">تسجيل الخروج</h3><p>إنهاء الجلسة الحالية</p></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div id="notificationContainer"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+<script src="js/firebase-init.js"></script>
+
+<script type="module" src="js/main.js"></script>
+
+<script>
+    window.toggleGroup = function(header) {
+        const group = header.parentElement;
+        group.classList.toggle('open');
+    };
+</script>
+
+</body>
+</html>

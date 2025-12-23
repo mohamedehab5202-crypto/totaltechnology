@@ -1,0 +1,16 @@
+﻿/* css/chat/chat-main.css */
+
+/* 1. Floating Widget Button */
+@import 'widget.css';
+
+/* 2. Employee List Container */
+@import 'list.css';
+
+/* 3. Chat Window & Messages (Core & Minimization) */
+@import 'window.css';
+
+/* 4. Theme Colors & Animations */
+@import 'theme.css';
+
+/* 5. Mobile Responsiveness */
+@import 'responsive.css';

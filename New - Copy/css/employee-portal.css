@@ -1,0 +1,546 @@
+/* css/employee-portal.css */
+
+:root {
+    --ep-bg: #f8fafc;
+    --ep-card-bg: #ffffff;
+    --ep-text: #1e293b;
+    --ep-text-muted: #64748b;
+    --ep-primary: #2563eb;
+    --ep-danger: #ef4444;
+    --ep-success: #10b981;
+    --ep-border: #e2e8f0;
+    --ep-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* Dark Mode Overrides */
+[data-theme="dark"], 
+body.dark-mode, 
+body.dark {
+    --ep-bg: #0f172a;
+    --ep-card-bg: #1e293b;
+    --ep-text: #f1f5f9;
+    --ep-text-muted: #94a3b8;
+    --ep-border: #334155;
+    --ep-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+}
+
+.portal-wrapper {
+    background-color: var(--ep-bg);
+    min-height: 100vh;
+    font-family: 'Tajawal', sans-serif;
+    padding-bottom: 40px;
+    transition: background 0.3s ease;
+}
+
+/* Header Styling */
+.ep-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: var(--ep-card-bg);
+    box-shadow: var(--ep-shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.ep-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ep-logo-circle {
+    width: 40px;
+    height: 40px;
+    background: #eff6ff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.ep-titles h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--ep-text);
+}
+
+.ep-titles p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--ep-text-muted);
+}
+
+.ep-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.ep-btn-icon {
+    background: var(--ep-bg);
+    border: 1px solid var(--ep-border);
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ep-btn-logout {
+    background: #fee2e2;
+    color: #ef4444;
+    border: none;
+    padding: 0 15px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* Layout */
+.ep-container {
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 0 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.ep-card {
+    background: var(--ep-card-bg);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: var(--ep-shadow);
+    border: 1px solid var(--ep-border);
+}
+
+.card-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ep-text);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Attendance Buttons */
+.att-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.att-btn {
+    border: none;
+    border-radius: 16px;
+    padding: 20px 15px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.2s;
+}
+
+.att-btn:active {
+    transform: scale(0.96);
+}
+
+.att-in {
+    background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+    color: #14532d;
+}
+
+.att-out {
+    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+    color: #7f1d1d;
+}
+
+.att-btn .icon { font-size: 2rem; }
+.att-btn h3 { margin: 0; font-size: 1.1rem; }
+.att-btn span { font-size: 0.8rem; opacity: 0.8; }
+
+/* Expenses Section */
+.card-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.ep-date-input {
+    background: var(--ep-bg);
+    border: 1px solid var(--ep-border);
+    padding: 8px;
+    border-radius: 10px;
+    color: var(--ep-text);
+    font-family: inherit;
+}
+
+.ep-input, .select-wrapper select {
+    width: 100%;
+    padding: 12px;
+    background: var(--ep-bg);
+    border: 1px solid var(--ep-border);
+    border-radius: 12px;
+    color: var(--ep-text);
+    font-size: 1rem;
+    margin-bottom: 15px;
+}
+
+.exp-tabs-modern {
+    display: flex;
+    background: var(--ep-bg);
+    padding: 5px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.exp-tab {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: bold;
+    color: var(--ep-text-muted);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.exp-tab.active {
+    background: var(--ep-card-bg);
+    color: var(--ep-primary);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.exp-rows-area {
+    min-height: 100px;
+    border: 2px dashed var(--ep-border);
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+/* تنسيق الصفوف داخل مصروفات */
+.exp-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 10px;
+    background: var(--ep-bg);
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border: 1px solid var(--ep-border);
+    align-items: center;
+}
+
+.exp-row input, .exp-row select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--ep-border);
+    border-radius: 6px;
+    font-size: 0.9em;
+    background: var(--ep-card-bg);
+    color: var(--ep-text);
+}
+
+.empty-state {
+    text-align: center;
+    color: var(--ep-text-muted);
+    padding: 20px;
+    font-size: 0.9rem;
+}
+
+.btn-add-row-modern {
+    width: 100%;
+    padding: 12px;
+    border: 2px dashed var(--ep-primary);
+    background: rgba(37, 99, 235, 0.05);
+    color: var(--ep-primary);
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.ep-footer-action {
+    background: var(--ep-bg);
+    padding: 15px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.total-display {
+    display: flex;
+    flex-direction: column;
+}
+
+.total-display span:first-child { font-size: 0.8rem; color: var(--ep-text-muted); }
+.total-display span:nth-child(2) { font-size: 1.4rem; font-weight: 800; color: var(--ep-text); }
+.currency { font-size: 0.9rem; color: var(--ep-text-muted); font-weight: normal; }
+
+.btn-save-sheet {
+    background: var(--ep-primary);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+}
+
+/* Quick Actions */
+.quick-grid {
+    display: flex;
+    gap: 15px;
+}
+
+.quick-btn {
+    flex: 1;
+    background: var(--ep-bg);
+    border: 1px solid var(--ep-border);
+    padding: 15px;
+    border-radius: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.2s;
+}
+
+.quick-btn:hover { background: var(--ep-border); }
+
+.bg-icon {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 1.2rem;
+}
+.bg-icon.blue { background: #eff6ff; color: #2563eb; }
+.bg-icon.orange { background: #fff7ed; color: #ea580c; }
+/* إصلاح مشكلة زرار الدارك مود والخروج */
+.ep-header {
+    z-index: 9999 !important;
+    position: sticky;
+    top: 0;
+    background: var(--ep-card-bg); /* لون خلفية صريح بدل الشفافية */
+}
+
+.ep-controls button {
+    position: relative;
+    z-index: 10000; /* طبقة أعلى من الهيدر نفسه */
+    pointer-events: auto !important; /* إجبار استقبال الضغطات */
+    cursor: pointer !important;
+}
+/* ============================================== */
+/* FIX: إجبار النصوص على اللون الأبيض في الدارك مود  */
+/* ============================================== */
+
+[data-theme="dark"] .portal-wrapper,
+body.dark-mode .portal-wrapper,
+body.dark .portal-wrapper {
+    color: var(--ep-text) !important;
+}
+
+/* تحديث العناوين والنصوص */
+[data-theme="dark"] .portal-wrapper h1,
+[data-theme="dark"] .portal-wrapper h2,
+[data-theme="dark"] .portal-wrapper h3,
+[data-theme="dark"] .portal-wrapper h4,
+[data-theme="dark"] .portal-wrapper p,
+[data-theme="dark"] .portal-wrapper span,
+[data-theme="dark"] .portal-wrapper label,
+[data-theme="dark"] .portal-wrapper .card-title {
+    color: var(--ep-text) !important;
+}
+
+/* تحديث حقول الإدخال (Inputs) عشان الكلام اللي جواها يبان */
+[data-theme="dark"] .portal-wrapper input,
+[data-theme="dark"] .portal-wrapper select,
+[data-theme="dark"] .portal-wrapper textarea {
+    background-color: var(--ep-bg) !important;
+    color: var(--ep-text) !important;
+    border-color: var(--ep-border) !important;
+}
+
+/* تلوين أيقونات القوائم */
+[data-theme="dark"] .portal-wrapper select option {
+    background-color: var(--ep-card-bg);
+    color: var(--ep-text);
+}
+/* ================================================= */
+/* الحل النهائي: إجبار نصوص أزرار الوصول السريع على اللون الأبيض */
+/* ================================================= */
+
+/* استهداف الزرار نفسه والنصوص اللي جواه بكل الطرق الممكنة */
+[data-theme="dark"] .quick-btn,
+[data-theme="dark"] .quick-btn *,
+body.dark-mode .quick-btn,
+body.dark-mode .quick-btn *,
+body.dark .quick-btn,
+body.dark .quick-btn * {
+    color: #ffffff !important; /* أبيض صريح مش متغير */
+}
+
+/* تظبيط خلفية الزرار والبوردر عشان يبقوا شيك في الضلمة */
+[data-theme="dark"] .quick-btn,
+body.dark-mode .quick-btn,
+body.dark .quick-btn {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+/* لما تقف عليه بالماوس ينور خفيف */
+[data-theme="dark"] .quick-btn:hover,
+body.dark-mode .quick-btn:hover,
+body.dark .quick-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* ================================================= */
+/* تنسيق القوائم المنسدلة الجديدة (Portal Dropdowns) */
+/* ================================================= */
+.portal-dropdown-form {
+    margin-top: 15px;
+    border: 2px solid var(--ep-border);
+    animation: slideDown 0.3s ease-out;
+    background-color: var(--ep-bg); /* لون مختلف قليلاً للتميز */
+}
+
+/* في الدارك مود */
+[data-theme="dark"] .portal-dropdown-form {
+    background-color: rgba(30, 41, 59, 0.5); /* شفافية بسيطة */
+    border-color: var(--ep-border);
+}
+
+/* الحركة الانسيابية */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================================================= */
+/* (جديد) تنسيق مودال اختيار الخروج (Logout Choice)   */
+/* ================================================= */
+.ep-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 20000; /* أعلى من أي حاجة تانية */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.2s;
+    backdrop-filter: blur(5px);
+}
+
+.ep-modal-box {
+    background: var(--ep-card-bg);
+    width: 90%;
+    max-width: 400px;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    animation: scaleUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.ep-modal-actions {
+    display: grid;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.ep-modal-btn {
+    border: none;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: 0.2s;
+}
+
+.ep-modal-btn.dash {
+    background: #eff6ff;
+    color: #2563eb;
+    border: 2px solid transparent;
+}
+.ep-modal-btn.dash:hover {
+    background: #dbeafe;
+    border-color: #bfdbfe;
+}
+
+.ep-modal-btn.logout {
+    background: #fef2f2;
+    color: #ef4444;
+    border: 2px solid transparent;
+}
+.ep-modal-btn.logout:hover {
+    background: #fee2e2;
+    border-color: #fecaca;
+}
+
+.ep-modal-close-link {
+    background: none;
+    border: none;
+    color: var(--ep-text-muted);
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+@keyframes scaleUp {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+    40% {transform: translateY(-20px);}
+    60% {transform: translateY(-10px);}
+}
+
+/* تنسيقات الدارك مود للمودال */
+[data-theme="dark"] .ep-modal-box {
+    background: #1e293b;
+    border: 1px solid #334155;
+}
+[data-theme="dark"] .ep-modal-btn.dash {
+    background: rgba(37, 99, 235, 0.2);
+    color: #60a5fa;
+}
+[data-theme="dark"] .ep-modal-btn.logout {
+    background: rgba(239, 68, 68, 0.2);
+    color: #f87171;
+}

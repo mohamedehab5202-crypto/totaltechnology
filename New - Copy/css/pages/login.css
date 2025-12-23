@@ -1,0 +1,101 @@
+﻿/* css/pages/login.css */
+
+/* =========================================
+   --- NEW PROFESSIONAL ANIMATED LOGIN --- 
+   ========================================= */
+.login-wrap {
+    position: fixed; inset: 0; z-index: 9999;
+    background: linear-gradient(-45deg, #0f172a, #1e293b, #0f172a, #2563eb);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    display: flex; justify-content: center; align-items: center;
+}
+@keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+.login-box {
+    background: #1e293b;
+    width: 90%; max-width: 400px;
+    padding: 40px 35px; border-radius: 20px; 
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.1);
+    text-align: center; animation: fadeInUp 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative; z-index: 10;
+}
+
+.login-logo-icon {
+    font-size: 55px; margin-bottom: 15px; 
+    background: linear-gradient(135deg, #3b82f6, #60a5fa); 
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    display: inline-block; 
+    animation: logoFloat 4s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+    0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 4px 6px rgba(37,99,235,0.3)); }
+    50% { transform: translateY(-12px) scale(1.1); filter: drop-shadow(0 15px 30px rgba(37,99,235,0.6)); }
+}
+
+.login-box h2 { margin: 0 0 5px 0; color: #fff; font-weight: 800; font-size: 1.7rem; } 
+.login-box p { color: #94a3b8; margin-bottom: 35px; font-size: 0.9rem; }
+
+/* Professional Floating Labels */
+.floating-label-group { position: relative; margin-bottom: 25px; text-align: right; }
+
+.floating-input {
+     width: 100%; padding: 16px 20px; 
+    border: 2px solid rgba(255,255,255,0.1); border-radius: 12px;
+    background: transparent !important; color: #fff !important; 
+    font-size: 1rem; transition: all 0.2s; outline: none;}
+
+.floating-input option { color: #000 !important; background: #fff !important; }
+
+.floating-label {
+  position: absolute; pointer-events: none; right: 20px; top: 18px;
+    transition: 0.2s ease all; color: #64748b; background: transparent;
+}
+.floating-input:focus, .floating-input:not(:placeholder-shown) { border-color: #3b82f6; }
+
+.floating-input:focus ~ .floating-label,
+.floating-input:not(:placeholder-shown) ~ .floating-label {
+    top: -10px; font-size: 0.85em; color: #fff; background: #1e293b; padding: 0 8px; right: 12px;
+}
+.login-toggle-eye {
+    position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
+    background: none; border: none; color: #64748b; font-size: 1.2rem; cursor: pointer;
+    transition: color 0.3s; z-index: 5;
+}
+.login-toggle-eye:hover { color: #fff; }
+
+.btn-login-pro {
+    width: 100%; padding: 16px; 
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%); 
+    color: white; border: none; border-radius: 12px; 
+    font-weight: 800; font-size: 1rem; letter-spacing: 0.5px;
+    transition: all 0.3s; box-shadow: 0 10px 20px -10px rgba(37, 99, 235, 0.5);
+    cursor: pointer; position: relative; overflow: hidden;
+}
+.btn-login-pro:hover { transform: translateY(-2px); box-shadow: 0 15px 30px -10px rgba(37, 99, 235, 0.7); }
+.btn-login-pro:active { transform: translateY(0); }
+
+.btn-login {
+    width: 100%; padding: 14px 20px;
+    background: linear-gradient(135deg, var(--accent), #3b82f6);
+    color: white; border: none; border-radius: 12px;
+    font-weight: 800; font-size: 1rem; cursor: pointer;
+    transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    display: flex; justify-content: center; align-items: center; gap: 10px;
+}
+.btn-login:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4); filter: brightness(1.1); }
+.btn-login:active { transform: translateY(0); }
+.btn-login:disabled { opacity: 0.7; cursor: not-allowed; filter: grayscale(1); }
+
+.btn-loading { pointer-events: none; opacity: 0.8; }
+.btn-loading span { opacity: 0; }
+.btn-loading::after {
+    content: ""; position: absolute; width: 22px; height: 22px;
+    top: 50%; left: 50%; margin-top: -11px; margin-left: -11px;
+    border: 3px solid rgba(255,255,255,0.2); border-radius: 50%;
+    border-top-color: #fff; animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }

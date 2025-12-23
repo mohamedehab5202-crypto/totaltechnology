@@ -1,0 +1,43 @@
+﻿/* variables.css */
+:root {
+    /* --- Light Mode Variables --- */
+    --primary: #0f172a;
+    --accent: #2563eb;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    
+    --bg: #f8fafc;            /* Background for body (lighter) */
+    --surface: #ffffff;       /* Background for cards/paper */
+    --surface-hover: #f1f5f9;
+    
+    --text: #334155;
+    --text-light: #64748b;
+    
+    --border: #e2e8f0;
+    --input-bg: #ffffff;
+    --input-disabled: #f1f5f9;
+    
+    --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --card-shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* --- Dark Mode Variables (Global Overrides) --- */
+body.dark-mode {
+    --primary: #60a5fa;       /* Lighter blue for dark mode */
+    --accent: #3b82f6;
+    
+    --bg: #0f172a;            /* Deep dark blue */
+    --surface: #1e293b;       /* Slightly lighter for cards */
+    --surface-hover: #334155;
+    
+    --text: #f1f5f9;          /* White text */
+    --text-light: #94a3b8;    /* Light gray text */
+    
+    --border: #334155;        /* Dark border */
+    --input-bg: #0f172a;      /* Input background */
+    --input-disabled: #1e293b;
+    
+    --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+    --card-shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.6);
+}

@@ -1,0 +1,78 @@
+﻿/* css/operations/archive.css */
+
+/* --- NEW ARCHIVE PRO STYLES (Financial + Groups) --- */
+.archive-stats-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 25px;
+}
+.a-stat {
+    background: var(--surface); padding: 15px; border-radius: 12px;
+    border: 1px solid var(--border); box-shadow: var(--card-shadow);
+    display: flex; flex-direction: column; justify-content: space-between; height: 100px;
+    position: relative; overflow: hidden;
+}
+.a-stat::after {
+    content: ''; position: absolute; top:0; right:0; width:5px; height:100%;
+}
+.a-stat.day { border-right: 4px solid var(--success); }
+.a-stat.month { border-right: 4px solid var(--accent); }
+.a-stat.year { border-right: 4px solid var(--warning); }
+
+.a-stat-label { font-size: 0.9em; color: var(--text-light); font-weight: bold; }
+.a-stat-num { font-size: 1.6em; font-weight: 800; color: var(--primary); }
+.a-stat-icon { position: absolute; left: 15px; bottom: 15px; font-size: 2em; opacity: 0.1; }
+
+/* Client Group Card */
+.client-group-card {
+    background: var(--surface); border-radius: 12px; border: 1px solid var(--border);
+    margin-bottom: 15px; overflow: hidden; box-shadow: var(--card-shadow);
+}
+.group-header {
+    padding: 15px 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    background: var(--surface-hover); transition: 0.2s;
+}
+.group-header:hover { background: var(--border); }
+.group-name { font-weight: bold; font-size: 1.1em; color: var(--primary); display: flex; align-items: center; gap: 10px; }
+.group-meta { font-size: 0.9em; color: var(--text-light); display: flex; gap: 15px; align-items: center; }
+.group-total { color: var(--success); font-weight: bold; background: rgba(16, 185, 129, 0.1); padding: 4px 10px; border-radius: 8px; }
+
+.group-body { display: none; padding: 20px; border-top: 1px solid var(--border); background: var(--bg); }
+.group-body.open { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 15px; }
+
+/* Invoice Card inside Group */
+.inv-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 0; overflow: hidden;
+    position: relative; transition: 0.3s; box-shadow: var(--card-shadow);
+    display: flex; flex-direction: column;
+    border-right: 4px solid var(--primary);
+}
+.inv-card:hover { transform: translateY(-3px); box-shadow: 0 10px 20px -5px rgba(0,0,0,0.1); border-color: var(--accent); }
+
+.inv-card-header {
+    padding: 10px 15px; background: var(--bg); border-bottom: 1px dashed var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+}
+.inv-num-badge { 
+    font-family: monospace; font-weight: bold; color: var(--text-light); 
+    background: var(--surface); padding: 4px 8px; border-radius: 6px; font-size: 0.85em; border: 1px solid var(--border);
+}
+.inv-date-badge { font-size: 0.8em; color: var(--text-light); }
+
+.inv-card-body { padding: 15px; flex: 1; display: flex; flex-direction: column; gap: 5px; }
+.inv-total-display { 
+    font-size: 1.2em; font-weight: 800; color: var(--success); 
+    text-align: right; margin-top: 5px;
+}
+
+.inv-card-actions {
+    padding: 10px 15px; border-top: 1px solid var(--border);
+    display: flex; gap: 8px; background: var(--bg);
+}
+.inv-act-btn {
+    flex: 1; padding: 8px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font-weight: bold; cursor: pointer; font-size: 0.85em;
+    transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 5px;
+}
+.inv-act-btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+.inv-act-btn.del:hover { background: var(--danger); border-color: var(--danger); color: white; }
+.inv-act-btn.edit:hover { background: #f59e0b; border-color: #f59e0b; color: white; }

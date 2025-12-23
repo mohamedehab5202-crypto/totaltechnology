@@ -1,0 +1,24 @@
+﻿/* css/main.css */
+
+/* 1. الأساسيات (في نفس الفولدر) */
+@import url('./variables.css');
+@import url('./global.css');
+@import url('./layout.css');
+@import url('./components.css');
+@import url('./modules.css');
+
+/* 2. الصفحات (جوه فولدر pages) */
+@import url('./pages/pages-main.css'); 
+
+/* 3. العمليات (جوه فولدر operations) */
+@import url('./operations/operations-main.css');
+
+/* 4. الشات (جوه فولدر chat) */
+@import url('./chat/chat-main.css');
+
+/* 5. البوابات والتقارير */
+@import url('./employee-portal.css');
+@import url('./reports.css');
+
+/* 6. بوابة العملاء (الجديد) */
+@import url('./client-portal.css');

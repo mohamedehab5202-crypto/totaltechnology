@@ -1,0 +1,52 @@
+﻿/* css/operations/invoices.css */
+
+/* --- INVOICE TAB STYLES (Fixed for Dark Mode) --- */
+.invoice-paper {
+    background: var(--surface);
+    max-width: 1000px; margin: auto;
+    border-radius: 12px; box-shadow: 0 10px 30px -5px rgba(0,0,0,0.1);
+    padding: 40px; border: 1px solid var(--border);
+}
+.inv-header-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 40px; align-items: flex-start; }
+.inv-brand h1 { margin: 0; color: var(--primary); font-size: 1.8em; }
+.inv-brand p { margin: 5px 0 0; color: var(--text-light); font-size: 0.9em; }
+
+.inv-meta-box {
+    background: var(--bg); padding: 15px; border-radius: 8px; border: 1px solid var(--border);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 15px;
+}
+.inv-meta-box input { background: transparent; border: none; font-weight: bold; color: var(--text); padding: 0; }
+
+.inv-label { display: block; font-size: 0.75em; color: var(--text-light); font-weight: bold; margin-bottom: 5px; text-transform: uppercase; }
+
+.inv-pro-table { width: 100%; border-collapse: separate; border-spacing: 0; margin-bottom: 30px; }
+.inv-pro-table th { 
+    background: var(--primary); color: white; padding: 15px; text-align: center; font-weight: 600; font-size: 0.95em; 
+    border-bottom: 3px solid var(--accent);
+}
+.inv-pro-table th:first-child { border-top-right-radius: 8px; text-align: right; }
+.inv-pro-table th:last-child { border-top-left-radius: 8px; }
+
+.inv-pro-table td { padding: 10px; border-bottom: 1px solid var(--border); transition: 0.2s; }
+.inv-pro-table tr:hover td { background: var(--bg); }
+
+.inv-pro-table input {
+    border: 1px solid transparent; background: transparent; padding: 8px; border-radius: 6px; font-weight: 500;
+    color: var(--text);
+}
+.inv-pro-table input:focus { background: var(--bg); border-color: var(--accent); box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+.inv-pro-table input.iQty, .inv-pro-table input.iPrice { text-align: center; font-family: monospace; font-size: 1.1em; }
+
+.inv-summary-section { display: flex; justify-content: flex-end; }
+.inv-summary-box { width: 300px; }
+.inv-row-calc { display: flex; justify-content: space-between; padding: 8px 0; font-size: 0.95em; align-items: center; }
+.inv-row-calc input { width: 80px; text-align: center; padding: 5px; font-size: 0.9em; border: 1px solid var(--border); background: var(--bg); }
+.inv-total-final { 
+    background: var(--primary); color: white; padding: 15px; border-radius: 8px; 
+    display: flex; justify-content: space-between; font-size: 1.2em; font-weight: 800; margin-top: 15px;
+}
+
+/* --- Invoice Table (Listing) --- */
+.inv-table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+.inv-table th { background: var(--bg); padding: 12px; text-align: right; border-bottom: 2px solid var(--border); color: var(--text); }
+.inv-table td { padding: 12px; border-bottom: 1px solid var(--border); color: var(--text); }

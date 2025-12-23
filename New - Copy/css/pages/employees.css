@@ -1,0 +1,24 @@
+﻿/* css/pages/employees.css */
+
+/* --- NEW PROFESSIONAL EMPLOYEE GRID --- */
+.emp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.emp-card-pro {
+    background: var(--surface); border-radius: 16px; padding: 25px;
+    box-shadow: var(--card-shadow); border: 1px solid var(--border);
+    text-align: center; transition: 0.3s; position: relative; overflow: hidden;
+}
+.emp-card-pro:hover { transform: translateY(-5px); box-shadow: 0 15px 30px -5px rgba(0,0,0,0.1); }
+.emp-avatar-box {
+    width: 70px; height: 70px; margin: 0 auto 15px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; border: 3px solid var(--border);
+}
+.emp-name { font-size: 1.2rem; font-weight: 800; margin-bottom: 5px; }
+.role-badge-pro { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; margin-bottom: 15px;}
+
+.is-admin .emp-name { color: #2563eb; }
+.is-employee .emp-name { color: #64748b; }
+.is-admin .emp-avatar-box { background: #eff6ff; color: #2563eb; border-color: #bfdbfe; }
+.is-employee .emp-avatar-box { background: #f8fafc; color: #64748b; border-color: #e2e8f0; }
+.is-admin .role-badge-pro { background: #dbeafe; color: #1e40af; }
+.is-employee .role-badge-pro { background: #f1f5f9; color: #475569; }

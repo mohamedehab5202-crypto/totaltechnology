@@ -1,0 +1,16 @@
+﻿/* css/pages/pages-main.css */
+
+/* 1. Login Page Styles */
+@import 'login.css';
+
+/* 2. Dashboard Stats & Charts */
+@import 'dashboard.css';
+
+/* 3. Clients Page & Cards */
+@import 'clients.css';
+
+/* 4. Employees Page & Grid */
+@import 'employees.css';
+
+/* 5. Settings & Profile Styles */
+@import 'settings.css';

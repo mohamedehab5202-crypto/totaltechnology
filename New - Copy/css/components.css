@@ -1,0 +1,49 @@
+﻿/* components.css */
+
+/* --- Cards --- */
+.card { 
+    background: var(--surface); padding: 25px; border-radius: 16px; 
+    margin-bottom: 20px; box-shadow: var(--card-shadow); 
+    position: relative; transition: all 0.3s ease; border: 1px solid var(--border); 
+}
+.card:hover { box-shadow: var(--card-shadow-hover); }
+
+/* --- Forms & Inputs Components --- */
+.form-row { display: flex; gap: 15px; margin-bottom: 15px; flex-wrap: wrap; }
+.form-col { flex: 1; min-width: 250px; }
+label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9em; color: var(--text); opacity: 0.9; }
+
+/* --- Buttons --- */
+.btn { padding: 10px 20px; border-radius: 8px; border: none; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: 0.2s; }
+.btn:hover { filter: brightness(0.9); transform: translateY(-1px); }
+.btn-primary { background: var(--accent); color: white; }
+.btn-success { background: var(--success); color: white; }
+.btn-danger { background: var(--danger); color: white; }
+.btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+.btn-ghost:hover { background: var(--surface-hover); }
+
+/* --- Filter & Special Buttons --- */
+body.dark-mode .filter-btn { background: var(--surface); border-color: var(--border); color: var(--text); }
+body.dark-mode .filter-btn:hover { background: var(--surface-hover); }
+body.dark-mode .filter-btn.active { background: var(--accent); color: white; border-color: var(--accent); }
+
+.geo-btn {
+    position: absolute; left: 5px; top: 5px; bottom: 5px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
+    padding: 0 10px; cursor: pointer; color: var(--accent); font-size: 1.2em;
+    transition: 0.2s; display: flex; align-items: center;
+}
+.geo-btn:hover { background: var(--accent); color: white; }
+
+/* --- PRO Inputs --- */
+.input-icon-wrap { position: relative; margin-bottom: 15px; }
+.input-icon-wrap input, .input-icon-wrap select, .input-icon-wrap textarea { padding-right: 40px; }
+.input-icon { position: absolute; right: 12px; top: 12px; color: var(--text-light); font-size: 1.1em; pointer-events: none;}
+
+/* --- Modals --- */
+.modal {
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    background: var(--surface); color: var(--text); width: 90%; max-width: 600px; padding: 25px; border-radius: 16px;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); z-index: 1100; display: none;
+    max-height: 90vh; overflow-y: auto; border: 1px solid var(--border);
+}

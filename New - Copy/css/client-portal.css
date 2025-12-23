@@ -1,0 +1,142 @@
+/* css/client-portal.css - تعديل نهائي شامل */
+
+/* 1. الخلفية والكونتينر */
+#clientPortal {
+    background: #0f172a !important; /* كحلي غامق جداً */
+    min-height: 100vh;
+    font-family: 'Tajawal', sans-serif !important;
+    direction: rtl;
+}
+
+.cp-container {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 2. الكارت الأساسي (اللي فيه الفورم) */
+.cp-card {
+    background: #1e293b !important; /* رمادي مزرق */
+    border: 1px solid #334155;
+    border-radius: 16px !important;
+    padding: 25px 20px !important;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* العناوين */
+.cp-card h3 {
+    color: #fff !important;
+    font-size: 1.5rem !important;
+    font-weight: 800 !important;
+    margin-bottom: 20px !important;
+    text-align: center;
+}
+
+/* 3. إصلاح الحقول (الكلام الأبيض اللي مش باين) */
+.cp-input, 
+select.cp-input, 
+textarea.cp-input {
+    background-color: #020617 !important; /* خلفية الحقل سوداء تقريباً */
+    border: 2px solid #475569 !important;
+    color: #ffffff !important; /* لون الكلام أبيض ناصع */
+    font-size: 1.2rem !important; /* تكبير الخط */
+    font-weight: 700 !important;
+    padding: 15px !important;
+    border-radius: 12px !important;
+    width: 100%;
+    margin-bottom: 15px;
+    display: block;
+}
+
+/* لون الـ Placeholder (الكلام الرمادي قبل ما تكتب) */
+.cp-input::placeholder,
+textarea.cp-input::placeholder {
+    color: #94a3b8 !important; /* رمادي فاتح عشان يبان */
+    opacity: 1;
+    font-weight: 500;
+}
+
+/* التركيز على الحقل */
+.cp-input:focus {
+    border-color: #3b82f6 !important;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+}
+
+/* إصلاح القائمة المنسدلة (Dropdown) */
+select.cp-input {
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: left 1rem center !important;
+    background-size: 1.2em !important;
+    cursor: pointer;
+}
+select.cp-input option {
+    background-color: #1e293b;
+    color: white;
+    padding: 10px;
+}
+
+/* 4. اسم العميل (اللي كان صغير ومش باين) */
+#cpClientNameDisplay {
+    background: #3b82f6 !important; /* خلفية زرقاء */
+    color: #ffffff !important; /* كتابة بيضاء */
+    font-size: 1.1rem !important; /* تكبير الخط */
+    font-weight: 800 !important;
+    padding: 8px 15px !important;
+    border-radius: 20px !important;
+    display: inline-block;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* 5. قائمة الطلبات السابقة (الكروت البيضاء) */
+/* بنستهدف أي div جوه القائمة عشان نكبر خطه ونوضحه */
+#clientRequestsList > div {
+    background: #ffffff !important; /* الكارت أبيض */
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+    padding: 15px !important;
+    margin-bottom: 15px !important;
+}
+
+/* أي نص جوه كروت الطلبات نخليه أسود وكبير */
+#clientRequestsList p, 
+#clientRequestsList span, 
+#clientRequestsList div {
+    color: #0f172a !important; /* لون أسود عشان يبان على الخلفية البيضاء */
+    font-family: 'Tajawal', sans-serif !important;
+}
+
+/* تفاصيل الطلب (نوع الجهاز والعطل) */
+#clientRequestsList .req-device, 
+#clientRequestsList strong {
+    font-size: 1.2rem !important; /* تكبير اسم الجهاز */
+    font-weight: 800 !important;
+    color: #1e293b !important;
+}
+
+#clientRequestsList .req-desc {
+    font-size: 1rem !important;
+    color: #475569 !important;
+}
+
+/* حالة الطلب والتاريخ */
+#clientRequestsList .req-status {
+    font-weight: bold !important;
+    font-size: 1rem !important;
+}
+
+/* الأزرار */
+.cp-btn {
+    background: #2563eb !important;
+    color: white !important;
+    font-size: 1.3rem !important;
+    font-weight: 800 !important;
+    padding: 15px !important;
+    border-radius: 12px !important;
+    border: none;
+    width: 100%;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+}

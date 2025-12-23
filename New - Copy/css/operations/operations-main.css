@@ -1,0 +1,13 @@
+﻿/* css/operations/operations-main.css */
+
+/* 1. Ticket System & Kanban */
+@import 'tickets.css';
+
+/* 2. Maintenance Requests Forms */
+@import 'maintenance.css';
+
+/* 3. Invoice Generation & Tables */
+@import 'invoices.css';
+
+/* 4. Archive, Financial Stats & Groups */
+@import 'archive.css';

@@ -1,0 +1,94 @@
+📦 Project Root
+├── 📄 index.html  (ملف الواجهة الرئيسي)
+├── 📂 css/
+│   ├── 📄 main.css        (المجمع الرئيسي)
+│   ├── 📄 global.css      (التنسيقات العامة)
+│   ├── 📄 variables.css   (الألوان والثيم)
+│   ├── 📄 layout.css      (التقسيم والـ Sidebar)
+│   ├── 📄 components.css  (الأزرار والكروت)
+│   ├── 📄 employee-portal.css
+│   ├── 📄 reports.css
+│   ├── 📄 modules.css     (الإشعارات والـ Modals)
+│   │
+│   ├── 📂 chat/           (تنسيقات الشات)
+│   │   ├── chat-main.css
+│   │   ├── widget.css
+│   │   ├── list.css
+│   │   ├── window.css
+│   │   ├── theme.css
+│   │   └── responsive.css
+│   │
+│   ├── 📂 operations/     (تنسيقات العمليات)
+│   │   ├── operations-main.css
+│   │   ├── tickets.css
+│   │   ├── maintenance.css
+│   │   ├── invoices.css
+│   │   └── archive.css
+│   │
+│   └── 📂 pages/          (تنسيقات الصفحات)
+│       ├── pages-main.css
+│       ├── login.css
+│       ├── dashboard.css
+│       ├── clients.css
+│       ├── employees.css
+│       └── settings.css
+│
+└── 📂 js/
+    ├── 📄 main.js         (نقطة الانطلاق JS)
+    ├── 📄 firebase-init.js
+    ├── 📄 configMain.js
+    ├── 📄 coreMain.js
+    ├── 📄 utils.js
+    ├── 📄 uiHelpers.js
+    ├── 📄 theme.js
+    ├── 📄 settings.js       <-- (تمت الإضافة: إعدادات عامة)
+      ├── 📄 state.js
+    ├── 📄 navigation.js
+    ├── 📄 permissions.js
+    ├── 📄 logs.js
+    ├── 📄 sync.js
+    ├── 📄 userLoader.js
+    │
+    ├── 📄 authActions.js
+    ├── 📄 authListener.js
+    ├── 📄 adminUsers.js
+    │
+    ├── 📄 dashboardMain.js
+    ├── 📄 dashboardUI.js
+    ├── 📄 dashboardState.js
+    │
+    ├── 📄 chatMain.js
+    ├── 📄 chatActions.js
+    ├── 📄 chatUI.js
+    ├── 📄 chatListeners.js
+    ├── 📄 chatState.js
+    ├── 📄 chatUtils.js
+    │
+    ├── 📄 clientsMain.js
+    ├── 📄 clientsActions.js
+    ├── 📄 clientsUI.js
+    ├── 📄 clientMain.js    (Portal)
+    ├── 📄 clientActions.js (Portal)
+    ├── 📄 clientUI.js      (Portal)
+    ├── 📄 clientState.js
+    │
+    ├── 📄 maintenanceMain.js
+    ├── 📄 maintenanceActions.js
+    ├── 📄 maintenanceUI.js
+    ├── 📄 maintenanceState.js
+    │
+    ├── 📄 invoicesMain.js
+    ├── 📄 invoicesActions.js
+    ├── 📄 invoicesUI.js
+    ├── 📄 expensesMain.js
+    ├── 📄 reportsMain.js    <-- (تمت الإضافة: قسم التقارير)
+      │
+    ├── 📄 employeesMain.js
+    ├── 📄 employeesActions.js
+    ├── 📄 employeesUI.js
+    ├── 📄 employeePortal.js <-- (تمت الإضافة: بوابة الموظفين)
+      │
+    ├── 📄 notificationsMain.js
+    ├── 📄 notificationsActions.js
+    ├── 📄 notificationsUI.js
+    └── 📄 notificationsState.js
